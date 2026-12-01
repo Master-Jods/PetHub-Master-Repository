@@ -12,8 +12,15 @@ import dashboardRouter from './routes/dashboard.js';
 import announcementsRouter from './routes/announcements.js';
 import campaignsRouter from './routes/campaigns.js';
 import woofBackfillRouter from './routes/woofBackfill.js';
+import {
+  CATALOG_PATH, CATALOG_IMAGES_PATH, catalogCredentialScope, createCatalogImagesRouter, createWoofCatalogRouter,
+} from './routes/woofCatalog.js';
+import { supabaseAdmin } from './lib/supabaseAdmin.js';
 
 const app = express();
+app.use(catalogCredentialScope());
+app.use(CATALOG_PATH, createWoofCatalogRouter({ db: supabaseAdmin }));
+app.use(CATALOG_IMAGES_PATH, createCatalogImagesRouter());
 
 const allowedOrigins = (process.env.CORS_ORIGINS || [
   'https://pethub-customer.vercel.app',

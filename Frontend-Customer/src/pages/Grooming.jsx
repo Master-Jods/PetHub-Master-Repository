@@ -5,6 +5,9 @@ import AuthModal from '../components/AuthModal';
 import { useAuth } from '../backend/context/AuthContext';
 import groomingPic from '../assets/groomingpic.jpg';
 import { assetUrl } from '../utils/assets';
+import { groomingCatalog } from './groomingCatalog';
+
+const { catGrooming, premium, deluxe, bath, nailClip, faceTrim, dematting, doggySpa, hairColor } = groomingCatalog;
 
 const Grooming = () => {
   const navigate = useNavigate();
@@ -117,13 +120,13 @@ const Grooming = () => {
             <div className="grooming-package-card">
               <div className="grooming-card-header">
                 <img 
-                  src={assetUrl('cat-grooming.jpg')} 
+                  src={assetUrl(catGrooming.file)}
                   alt="Cat Grooming" 
                   className="grooming-card-image"
                 />
               </div>
               <div className="grooming-package-content">
-                <h3 className="grooming-package-title">Cat Grooming</h3>
+                <h3 className="grooming-package-title">{catGrooming.name}</h3>
                 <div className="grooming-price-spacer"></div>
                 <p className="grooming-package-price">₱499.00</p>
                 <ul className="grooming-package-features">
@@ -143,13 +146,13 @@ const Grooming = () => {
               <div className="grooming-most-popular-badge">MOST POPULAR</div>
               <div className="grooming-card-header">
                 <img 
-                  src={assetUrl('dog-deluxe.jpg')} 
+                  src={assetUrl(premium.file)}
                   alt="Dog Grooming Deluxe" 
                   className="grooming-card-image"
                 />
               </div>
               <div className="grooming-package-content">
-                <h3 className="grooming-package-title">Dog Grooming - Premium</h3>
+                <h3 className="grooming-package-title">{premium.name}</h3>
                 <div className="grooming-price-container">
                   <span className="grooming-starts-at-label">Starts at:</span>
                   <p className="grooming-package-price">₱499.00</p>
@@ -171,13 +174,13 @@ const Grooming = () => {
             <div className="grooming-package-card">
               <div className="grooming-card-header">
                 <img 
-                  src={assetUrl('dog-premium.jpg')} 
+                  src={assetUrl(deluxe.file)}
                   alt="Dog Grooming Premium" 
                   className="grooming-card-image"
                 />
               </div>
               <div className="grooming-package-content">
-                <h3 className="grooming-package-title">Dog Grooming - Deluxe</h3>
+                <h3 className="grooming-package-title">{deluxe.name}</h3>
                 <div className="grooming-price-container">
                   <span className="grooming-starts-at-label">Starts at:</span>
                   <p className="grooming-package-price">₱359.00</p>
@@ -208,7 +211,7 @@ const Grooming = () => {
           <div className="grooming-ala-carte-grid">
             {/* Bath & Blow dry */}
             <div className="grooming-service-card">
-              <h3 className="grooming-service-card-title">Bath & Blow Dry</h3>
+              <h3 className="grooming-service-card-title">{bath.name}</h3>
               <div className="grooming-price-list">
                 <div className="grooming-price-item">
                   <div className="grooming-size-info">
@@ -243,7 +246,7 @@ const Grooming = () => {
 
             {/* Nail clip with nail file */}
             <div className="grooming-service-card">
-              <h3 className="grooming-service-card-title">Nail Clip with Nail File</h3>
+              <h3 className="grooming-service-card-title">{nailClip.name}</h3>
               <div className="grooming-price-list">
                 <div className="grooming-price-item">
                   <div className="grooming-size-info">
@@ -278,7 +281,7 @@ const Grooming = () => {
 
             {/* Face trim / Paw trim */}
             <div className="grooming-service-card">
-              <h3 className="grooming-service-card-title">Face Trim / Paw Trim</h3>
+              <h3 className="grooming-service-card-title">{faceTrim.name}</h3>
               <div className="grooming-price-list">
                 <div className="grooming-price-item">
                   <div className="grooming-size-info">
@@ -313,7 +316,7 @@ const Grooming = () => {
 
             {/* Dematting */}
             <div className="grooming-service-card">
-              <h3 className="grooming-service-card-title">Dematting</h3>
+              <h3 className="grooming-service-card-title">{dematting.name}</h3>
               <div className="grooming-price-list">
                 <div className="grooming-price-item">
                   <div className="grooming-size-info">
@@ -348,7 +351,7 @@ const Grooming = () => {
 
             {/* Doggy Spa */}
             <div className="grooming-service-card">
-              <h3 className="grooming-service-card-title">Doggy Spa</h3>
+              <h3 className="grooming-service-card-title">{doggySpa.name}</h3>
               <div className="grooming-price-list">
                 <div className="grooming-price-item">
                   <div className="grooming-size-info">
@@ -383,7 +386,7 @@ const Grooming = () => {
 
             {/* Pet Hair Color */}
             <div className="grooming-service-card">
-              <h3 className="grooming-service-card-title">Pet Hair Color</h3>
+              <h3 className="grooming-service-card-title">{hairColor.name}</h3>
               <div className="grooming-price-list">
                 <div className="grooming-price-item">
                   <div className="grooming-size-info">

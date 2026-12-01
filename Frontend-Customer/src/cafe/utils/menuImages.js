@@ -53,117 +53,74 @@ import strawberrySoda from "../assets/Strawberry Soda.jpg";
 import toastedHungarian from "../assets/Toasted Cheesy Hungarian Sandwich.jpg";
 import toastedTunaSandwich from "../assets/NEW FOOD/Toasted Tuna Sandwich.webp";
 
-// Payment/brand assets used elsewhere; keep for compatibility.
 import bdo from "../assets/BDO.webp";
 import gcash from "../assets/GCASH.webp";
 import maribank from "../assets/MARIBANK.webp";
 import qrph from "../assets/QRPH.webp";
 
-function normalizeKey(value) {
-  return String(value || "")
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
+import { resolveMenuItemImageFile } from "./menuImageFiles.js";
 
-const assetEntries = [
-  ["Americano (Hot)", americanoHot],
-  ["Americano (Iced)", americanoIced],
-  ["Baked Macaroni", bakedMacaroni],
-  ["Blueberry Soda", blueberrySoda],
-  ["Chicken Fillet with Rice", chickenFilletWithRice],
-  ["Burger Steak with Rice", burgerSteakWithRice],
-  ["Caramel Macchiato Frappe", caramelMacchiatoFrappe],
-  ["Caramel Macchiato", coffeeIcon],
-  ["Cafe Latte", coffeeIcon],
-  ["Cafe Latte iced", coffeeIcon],
-  ["Cafe Latte hot", coffeeIcon],
-  ["Cheesy Beef Burger", cheesyBeefBurger],
-  ["Chicken Alfredo Pasta", chickenAlfredoPasta],
-  ["Chicken Cordon Bleu with Rice", chickenCordonBleuWithRice],
-  ["Chicken Macaroni Salad", chickenMacaroniSalad],
-  ["Chicken Popcorn", chickenPopcorn],
-  ["Chicken Poppers with Rice", chickenPoppers],
-  ["Choco Java Chip Frappe", chocoJavaChip],
-  ["Cloud Americano", cloudAmericano],
-  ["Cloud Americano iced", cloudAmericano],
-  ["coffee", coffeeIcon],
-  ["Creamy Carbonara", creamyCarbonara],
-  ["Creamy Tuna Pesto", creamyTunaPesto],
-  ["Fish & Fries (good for sharing)", fishAndFries],
-  ["Four Seasons", fourSeasons],
-  ["frappe", frappeIcon],
-  ["Green Apple Soda", greenAppleSoda],
-  ["Grilled Cheese Sandwich", grilledCheese],
-  ["Hot Chocolate", hotChocolate],
-  ["hot", hotIcon],
-  ["Homemade Pork Embotido with Rice", homemadePorkEmbotidoWithRice],
-  ["Homemade Pork Siomai (4pcs)", homemadePorkSiomai],
-  ["Homemade Pork Siomai (4pcs) with Rice", homemadePorkSiomaiWithRice],
-  ["Hungarian Sausage with Rice", hungarianSausageWithRice],
-  ["husky-logo", huskyLogo],
-  ["Iced Choco Milk", icedChocoMilk],
-  ["Iced Cocoa Tiramisu", icedCocoaTiramisu],
-  ["Iced Coconut Latte", icedCoconutLatte],
-  ["Iced Matcha Latte", icedMatchaLatte],
-  ["Iced Mocha Latte", icedMochaLatte],
-  ["Iced Vanilla Latte", icedVanillaLatte],
-  ["logo", logo],
-  ["Matcha Latte", matchaLatte],
-  ["Matcha Latte hot", matchaLatte],
-  ["Matcha Frappe", matchaFrappe],
-  ["pattern", pattern],
-  ["pet1", pet1],
-  ["pet2", pet2],
-  ["pet3", pet3],
-  ["profile", profile],
-  ["ricemeal", riceMealIcon],
-  ["sandwiches", sandwichesIcon],
-  ["soda", sodaIcon],
-  ["Spanish Latte", spanishLatte],
-  ["Spanish Latte hot", spanishLatteHot],
-  ["Spanish Latte iced", spanishLatte],
-  ["Strawberry Frappe", strawberryFrappe],
-  ["Strawberry Milk", strawberryMilk],
-  ["Strawberry Soda", strawberrySoda],
-  ["Toasted Cheesy Hungarian Sandwich", toastedHungarian],
-  ["Toasted Tuna Sandwich", toastedTunaSandwich],
-  // payment/brand assets
-  ["bdo", bdo],
-  ["gcash", gcash],
-  ["maribank", maribank],
-  ["qrph", qrph],
-].map(([label, url]) => ({ key: normalizeKey(label), url }));
-
-const urlByKey = new Map(assetEntries.map((entry) => [entry.key, entry.url]));
-
-function bestContainsMatch(nameKey) {
-  if (!nameKey) return null;
-
-  let best = null;
-  for (const entry of assetEntries) {
-    if (!entry.key.includes(nameKey)) continue;
-    if (!best || entry.key.length < best.key.length) best = entry;
-  }
-  return best?.url || null;
-}
+const bundledUrls = new Map([
+  ["Americano (Hot).jpg", americanoHot],
+  ["Americano (Iced).jpg", americanoIced],
+  ["Blueberry Soda.jpg", blueberrySoda],
+  ["NEW FOOD/Baked Macaroni.jpg", bakedMacaroni],
+  ["NEW FOOD/Breaded Chicken Fillet with Rice.jpg", chickenFilletWithRice],
+  ["NEW FOOD/Burger Steak With Rice.jpg", burgerSteakWithRice],
+  ["Caramel Macchiato Frappe.jpg", caramelMacchiatoFrappe],
+  ["NEW FOOD/Cheesy Beef Burger.jpg", cheesyBeefBurger],
+  ["NEW FOOD/Chicken Alfredo Pasta.jpg", chickenAlfredoPasta],
+  ["NEW FOOD/Chicken Cordon Bleu with Rice.jpg", chickenCordonBleuWithRice],
+  ["NEW FOOD/Chicken Macaroni Salad.jpg", chickenMacaroniSalad],
+  ["NEW FOOD/Chicken Popcorn.jpg", chickenPopcorn],
+  ["NEW FOOD/Chicken poppers with Rice.webp", chickenPoppers],
+  ["Choco Java Chip Frappe.jpg", chocoJavaChip],
+  ["ICED COFFEE/Cloud Americano.jpg", cloudAmericano],
+  ["coffee.png", coffeeIcon],
+  ["Creamy Carbonara.jpg", creamyCarbonara],
+  ["Creamy Tuna Pesto.jpg", creamyTunaPesto],
+  ["sourced/Fish & Fries (good for sharing).jpg", fishAndFries],
+  ["Four Seasons.jpg", fourSeasons],
+  ["frappe.png", frappeIcon],
+  ["Green Apple Soda.jpg", greenAppleSoda],
+  ["Grilled Cheese Sandwich.jpg", grilledCheese],
+  ["Hot Chocolate.jpg", hotChocolate],
+  ["hot.png", hotIcon],
+  ["NEW FOOD/Homemade Pork Embotido With Rice.jpg", homemadePorkEmbotidoWithRice],
+  ["sourced/Homemade Pork Siomai (4pcs).jpg", homemadePorkSiomai],
+  ["sourced/Homemade Pork Siomai (4pcs) with Rice.jpg", homemadePorkSiomaiWithRice],
+  ["sourced/Hungarian Sausage with Rice.jpg", hungarianSausageWithRice],
+  ["husky-logo.jpg", huskyLogo],
+  ["Iced Choco Milk.jpg", icedChocoMilk],
+  ["ICED COFFEE/Iced Cocoa Tiramisu.jpg", icedCocoaTiramisu],
+  ["ICED COFFEE/Iced Coconut Latte.webp", icedCoconutLatte],
+  ["ICED COFFEE/Iced matcha latte.webp", icedMatchaLatte],
+  ["ICED COFFEE/Iced mocha latte.jpg", icedMochaLatte],
+  ["ICED COFFEE/Iced Vanilla Latte.jpg", icedVanillaLatte],
+  ["logo.png", logo],
+  ["HOT COFFEE/matcha latte.jpg", matchaLatte],
+  ["Matcha Frappe.jpg", matchaFrappe],
+  ["pattern.png", pattern],
+  ["pet1.jpg", pet1],
+  ["pet2.jpg", pet2],
+  ["pet3.jpg", pet3],
+  ["profile.png", profile],
+  ["ricemeal.png", riceMealIcon],
+  ["sandwiches.png", sandwichesIcon],
+  ["soda.png", sodaIcon],
+  ["HOT COFFEE/Spanish Latte.jpg", spanishLatteHot],
+  ["ICED COFFEE/Spanish Latte.jpg", spanishLatte],
+  ["Strawberry Frappe.jpg", strawberryFrappe],
+  ["Strawberry Milk.jpg", strawberryMilk],
+  ["Strawberry Soda.jpg", strawberrySoda],
+  ["Toasted Cheesy Hungarian Sandwich.jpg", toastedHungarian],
+  ["NEW FOOD/Toasted Tuna Sandwich.webp", toastedTunaSandwich],
+  ["BDO.webp", bdo],
+  ["GCASH.webp", gcash],
+  ["MARIBANK.webp", maribank],
+  ["QRPH.webp", qrph],
+]);
 
 export function resolveMenuItemImage(itemName, categoryName = "") {
-  const nameKey = normalizeKey(itemName);
-  if (!nameKey) return null;
-
-  const categoryKey = normalizeKey(categoryName);
-  const variant = categoryKey.includes("iced") ? "iced" : categoryKey.includes("hot") ? "hot" : "";
-
-  const candidates = [];
-  if (variant) candidates.push(normalizeKey(`${itemName} ${variant}`));
-  candidates.push(nameKey);
-
-  for (const candidate of candidates) {
-    const url = urlByKey.get(candidate);
-    if (url) return url;
-  }
-
-  return bestContainsMatch(nameKey);
+  return bundledUrls.get(resolveMenuItemImageFile(itemName, categoryName)) ?? null;
 }
